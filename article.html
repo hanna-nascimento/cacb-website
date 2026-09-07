@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notícia — CACB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="article-page">
+  <main class="article-shell">
+    <a class="admin-brand" href="index_3.html#noticias"><img src="logo-cacb.png" alt=""><span>Centro Acadêmico Clóvis Beviláqua<small>Portal de notícias</small></span></a>
+    <p class="article-state" id="article-state" aria-live="polite">Carregando notícia…</p>
+    <article class="article-card is-hidden" id="article">
+      <a class="back-link" href="index_3.html#noticias">← Voltar para notícias</a>
+      <header>
+        <span class="badge" id="article-category"></span>
+        <h1 id="article-title"></h1>
+        <time id="article-date"></time>
+        <p class="article-summary" id="article-summary"></p>
+      </header>
+      <div class="article-body" id="article-content"></div>
+      <a class="button button-primary is-hidden" id="article-link" target="_blank" rel="noreferrer">Abrir link relacionado ↗</a>
+    </article>
+  </main>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="article.js"></script>
+</body>
+</html>

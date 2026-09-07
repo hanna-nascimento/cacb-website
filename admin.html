@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administração de notícias — CACB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <a class="admin-brand" href="index_3.html" aria-label="Voltar ao portal CACB"><img src="logo-cacb.png" alt=""><span>Centro Acadêmico Clóvis Beviláqua<small>Administração de notícias</small></span></a>
+
+    <section class="admin-card" id="login-area">
+      <p class="section-tag">Acesso restrito</p>
+      <h1>Publicar notícias</h1>
+      <p>Entre com a conta administrativa criada no Supabase.</p>
+      <form id="login-form" class="admin-form" method="post">
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-primary" type="submit">Entrar</button>
+      </form>
+      <p class="form-status" id="login-status" aria-live="polite">Carregando recursos de acesso…</p>
+      <noscript><p class="form-status">Este painel precisa de JavaScript ativado para funcionar.</p></noscript>
+    </section>
+
+    <section class="admin-card is-hidden" id="workspace" aria-live="polite">
+      <div class="admin-heading"><div><p class="section-tag">Área privada</p><h1>Nova notícia</h1></div><button class="text-button" id="logout" type="button">Sair</button></div>
+      <form id="publish-form" class="admin-form">
+        <label>Título<input name="title" maxlength="90" required></label>
+        <label>Categoria<select name="category"><option>Ações do CA</option><option>Eventos</option><option>Comunicados</option><option>Oportunidades</option></select></label>
+        <label class="form-wide">Resumo<textarea name="summary" maxlength="220" rows="4" required></textarea></label>
+        <label class="form-wide">Notícia completa<textarea name="content" maxlength="8000" rows="12" required placeholder="Escreva a matéria completa. Você pode separar os parágrafos com uma linha em branco."></textarea></label>
+        <label class="form-wide">Link para a matéria completa (opcional)<input name="link" type="url" placeholder="https://..."></label>
+        <button class="button button-primary" type="submit">Publicar no portal</button>
+      </form>
+      <p class="form-status" id="publish-status" aria-live="polite"></p>
+      <div class="admin-heading admin-list-heading"><h2>Suas notícias</h2></div>
+      <div class="admin-news-list" id="admin-news-list"></div>
+    </section>
+  </main>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
