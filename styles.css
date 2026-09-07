@@ -137,6 +137,7 @@ img {
 .site-nav a {
   text-align: center;
   line-height: 1.35;
+  font-size: 0.9rem;
   text-decoration: none;
   color: var(--muted);
 }
