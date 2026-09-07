@@ -125,12 +125,9 @@ img {
 }
 
 .site-nav {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 20px;
   font-weight: 700;
 }
 
@@ -328,7 +325,8 @@ img {
 
 .news-carousel { margin-top: 30px; }
 .news-viewport { overflow: hidden; padding: 4px; margin: -4px; }
-.news-track { display: flex; transition: transform 550ms cubic-bezier(.22,.8,.25,1); }
+.news-track { display: flex; transition: transform 550ms cubic-bezier(.22,.8,.25,1); will-change: transform; }
+.news-track .news-card { flex: 0 0 100%; width: 100%; }
 .news-card {
   flex: 0 0 100%;
   min-height: 284px;
