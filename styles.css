@@ -733,6 +733,35 @@ img {
     padding-top: 16px;
   }
 
+  .section-centenary {
+    padding: 56px 0;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(151, 0, 0, 0.42), transparent 48%),
+      linear-gradient(160deg, #0f0f10 0%, #260707 58%, #3a0d0d 100%);
+  }
+
+  .centenary-banner {
+    gap: 30px;
+  }
+
+  .centenary-banner-copy h2 {
+    font-size: clamp(2.25rem, 11vw, 3.2rem);
+    max-width: 13ch;
+  }
+
+  .centenary-banner-copy p {
+    font-size: 0.98rem;
+  }
+
+  .centenary-banner-numbers {
+    display: grid;
+    width: 100%;
+  }
+
+  .centenary-stat {
+    padding: 20px 22px;
+  }
+
   .topbar {
     flex-wrap: wrap;
     border-radius: 28px;
