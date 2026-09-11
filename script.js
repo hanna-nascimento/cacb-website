@@ -4,6 +4,39 @@ const filterButtons = document.querySelectorAll(".filter-chip");
 const publicationCards = document.querySelectorAll(".publication-card");
 const currentDateElement = document.getElementById("current-date");
 
+document.querySelectorAll(".photo-tile").forEach((tile) => {
+  tile.tabIndex = 0;
+  tile.setAttribute("role", "button");
+  tile.setAttribute("aria-label", `Ampliar foto: ${tile.querySelector("figcaption")?.textContent.trim() || "momento do CACB"}`);
+  tile.addEventListener("click", () => openPhoto(tile));
+  tile.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openPhoto(tile);
+    }
+  });
+});
+
+function openPhoto(tile) {
+  const image = tile.querySelector("img");
+  if (!image) return;
+  const viewer = document.createElement("dialog");
+  viewer.className = "photo-viewer";
+  viewer.innerHTML = `
+    <div class="photo-viewer-content">
+      <button class="modal-close" type="button" aria-label="Fechar foto">×</button>
+      <img src="${image.currentSrc || image.src}" alt="${image.alt}">
+      <p>${tile.querySelector("figcaption")?.textContent || ""}</p>
+    </div>`;
+  viewer.querySelector(".modal-close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("close", () => viewer.remove());
+  document.body.append(viewer);
+  viewer.showModal();
+}
+
 function formatDate(date, longMonth = false) {
   return new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",
