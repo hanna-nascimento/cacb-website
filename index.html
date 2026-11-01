@@ -153,31 +153,41 @@ O Centro Acadêmico Clóvis Beviláqua (CACB) é a entidade representativa dos e
           <p class="news-intro">Um mural para guardar encontros, mobilizações, celebrações e os pequenos instantes que constroem a vida no Centro Acadêmico.</p>
         </div>
 
-        <div class="photo-mural" aria-label="Galeria de momentos do CACB">
-          <figure class="photo-tile photo-tile-featured">
-            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85" alt="Estudantes reunidos em um momento de integração" loading="lazy">
-            <figcaption><span>Encontros</span> A força de estar junto</figcaption>
-          </figure>
-          <figure class="photo-tile photo-tile-tall">
-            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85" alt="Pessoas participando de uma atividade coletiva" loading="lazy">
-            <figcaption><span>Formação</span> Ideias em movimento</figcaption>
-          </figure>
-          <figure class="photo-tile">
-            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85" alt="Grupo de amigos celebrando juntos" loading="lazy">
-            <figcaption><span>Comunidade</span> Ninguém constrói sozinho</figcaption>
-          </figure>
-          <figure class="photo-tile photo-tile-wide">
-            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85" alt="Público reunido em um evento" loading="lazy">
-            <figcaption><span>Cultura</span> A Faculdade também é encontro</figcaption>
-          </figure>
-          <figure class="photo-tile">
-            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=85" alt="Estudantes conversando em uma mesa" loading="lazy">
-            <figcaption><span>Escuta</span> Toda pauta começa com uma conversa</figcaption>
-          </figure>
-          <figure class="photo-tile photo-tile-dark">
-            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="Equipe reunida em uma reunião" loading="lazy">
-            <figcaption><span>Organização</span> Trabalho coletivo, presença constante</figcaption>
-          </figure>
+        <div class="photo-carousel" id="photo-carousel" aria-label="Fotos de momentos do CACB" aria-roledescription="carrossel">
+          <div class="photo-viewport">
+            <div class="photo-track" id="photo-track">
+              <figure class="photo-slide">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=85" alt="Estudantes reunidos em um momento de integração" loading="lazy">
+                <figcaption><span>Encontros</span> A força de estar junto</figcaption>
+              </figure>
+              <figure class="photo-slide">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85" alt="Pessoas participando de uma atividade coletiva" loading="lazy">
+                <figcaption><span>Formação</span> Ideias em movimento</figcaption>
+              </figure>
+              <figure class="photo-slide">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85" alt="Grupo de amigos celebrando juntos" loading="lazy">
+                <figcaption><span>Comunidade</span> Ninguém constrói sozinho</figcaption>
+              </figure>
+              <figure class="photo-slide">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85" alt="Público reunido em um evento" loading="lazy">
+                <figcaption><span>Cultura</span> A Faculdade também é encontro</figcaption>
+              </figure>
+              <figure class="photo-slide">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=85" alt="Estudantes conversando em uma mesa" loading="lazy">
+                <figcaption><span>Escuta</span> Toda pauta começa com uma conversa</figcaption>
+              </figure>
+              <figure class="photo-slide">
+                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="Equipe reunida em uma reunião" loading="lazy">
+                <figcaption><span>Organização</span> Trabalho coletivo, presença constante</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="photo-controls">
+            <button class="carousel-button" type="button" id="photo-prev" aria-label="Foto anterior">←</button>
+            <div class="photo-dots" id="photo-dots" aria-label="Selecionar foto"></div>
+            <button class="carousel-button" type="button" id="photo-next" aria-label="Próxima foto">→</button>
+            <button class="photo-toggle" type="button" id="photo-toggle" aria-pressed="false">Pausar</button>
+          </div>
         </div>
       </div>
     </section>

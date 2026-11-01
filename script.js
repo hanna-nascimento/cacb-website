@@ -4,21 +4,8 @@ const filterButtons = document.querySelectorAll(".filter-chip");
 const publicationCards = document.querySelectorAll(".publication-card");
 const currentDateElement = document.getElementById("current-date");
 
-document.querySelectorAll(".photo-tile").forEach((tile) => {
-  tile.tabIndex = 0;
-  tile.setAttribute("role", "button");
-  tile.setAttribute("aria-label", `Ampliar foto: ${tile.querySelector("figcaption")?.textContent.trim() || "momento do CACB"}`);
-  tile.addEventListener("click", () => openPhoto(tile));
-  tile.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openPhoto(tile);
-    }
-  });
-});
-
-function openPhoto(tile) {
-  const image = tile.querySelector("img");
+function openPhoto(slide) {
+  const image = slide.querySelector("img");
   if (!image) return;
   const viewer = document.createElement("dialog");
   viewer.className = "photo-viewer";
@@ -26,7 +13,7 @@ function openPhoto(tile) {
     <div class="photo-viewer-content">
       <button class="modal-close" type="button" aria-label="Fechar foto">×</button>
       <img src="${image.currentSrc || image.src}" alt="${image.alt}">
-      <p>${tile.querySelector("figcaption")?.textContent || ""}</p>
+      <p>${slide.querySelector("figcaption")?.textContent || ""}</p>
     </div>`;
   viewer.querySelector(".modal-close").addEventListener("click", () => viewer.close());
   viewer.addEventListener("click", (event) => {
@@ -36,6 +23,116 @@ function openPhoto(tile) {
   document.body.append(viewer);
   viewer.showModal();
 }
+
+const photoCarousel = document.getElementById("photo-carousel");
+const photoTrack = document.getElementById("photo-track");
+const photoSlides = photoTrack ? Array.from(photoTrack.querySelectorAll(".photo-slide")) : [];
+const photoDots = document.getElementById("photo-dots");
+const photoPrevious = document.getElementById("photo-prev");
+const photoNext = document.getElementById("photo-next");
+const photoToggle = document.getElementById("photo-toggle");
+const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+let activePhoto = 0;
+let photoTimer;
+let photoPausedByUser = reducedMotionPreference.matches;
+let photoPointerInside = false;
+let photoHasFocus = false;
+
+function renderPhotoCarousel() {
+  if (!photoTrack || !photoSlides.length || !photoDots) return;
+  photoDots.replaceChildren();
+  photoSlides.forEach((slide, index) => {
+    const caption = slide.querySelector("figcaption")?.textContent.trim() || "Momento do CACB";
+    slide.setAttribute("role", "button");
+    slide.setAttribute("aria-label", `Ampliar foto ${index + 1} de ${photoSlides.length}: ${caption}`);
+    slide.setAttribute("aria-hidden", String(index !== activePhoto));
+    slide.tabIndex = index === activePhoto ? 0 : -1;
+    slide.addEventListener("click", () => openPhoto(slide));
+    slide.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPhoto(slide);
+      }
+    });
+
+    const dot = document.createElement("button");
+    dot.className = `carousel-dot${index === activePhoto ? " is-active" : ""}`;
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Ir para foto ${index + 1}`);
+    dot.setAttribute("aria-current", String(index === activePhoto));
+    dot.addEventListener("click", () => goToPhoto(index));
+    photoDots.append(dot);
+  });
+  goToPhoto(activePhoto, false);
+  updatePhotoTimer();
+}
+
+function goToPhoto(index, restart = true) {
+  if (!photoSlides.length || !photoTrack) return;
+  activePhoto = (index + photoSlides.length) % photoSlides.length;
+  photoTrack.style.transform = `translateX(-${activePhoto * (100 / photoSlides.length)}%)`;
+  photoSlides.forEach((slide, slideIndex) => {
+    const isActive = slideIndex === activePhoto;
+    slide.setAttribute("aria-hidden", String(!isActive));
+    slide.tabIndex = isActive ? 0 : -1;
+  });
+  photoDots?.querySelectorAll(".carousel-dot").forEach((dot, dotIndex) => {
+    const isActive = dotIndex === activePhoto;
+    dot.classList.toggle("is-active", isActive);
+    dot.setAttribute("aria-current", String(isActive));
+  });
+  if (restart) updatePhotoTimer();
+}
+
+function updatePhotoTimer() {
+  window.clearInterval(photoTimer);
+  if (!photoToggle || photoSlides.length < 2) return;
+  const shouldPause = photoPausedByUser || photoPointerInside || photoHasFocus;
+  photoToggle.textContent = photoPausedByUser ? "Retomar" : "Pausar";
+  photoToggle.setAttribute("aria-pressed", String(photoPausedByUser));
+  if (!shouldPause) {
+    photoTimer = window.setInterval(() => goToPhoto(activePhoto + 1, false), 5000);
+  }
+}
+
+photoPrevious?.addEventListener("click", () => goToPhoto(activePhoto - 1));
+photoNext?.addEventListener("click", () => goToPhoto(activePhoto + 1));
+photoToggle?.addEventListener("click", () => {
+  photoPausedByUser = !photoPausedByUser;
+  updatePhotoTimer();
+});
+photoCarousel?.addEventListener("mouseenter", () => {
+  photoPointerInside = true;
+  updatePhotoTimer();
+});
+photoCarousel?.addEventListener("mouseleave", () => {
+  photoPointerInside = false;
+  updatePhotoTimer();
+});
+photoCarousel?.addEventListener("focusin", () => {
+  photoHasFocus = true;
+  updatePhotoTimer();
+});
+photoCarousel?.addEventListener("focusout", (event) => {
+  if (!photoCarousel.contains(event.relatedTarget)) {
+    photoHasFocus = false;
+    updatePhotoTimer();
+  }
+});
+photoCarousel?.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  goToPhoto(activePhoto + (event.key === "ArrowRight" ? 1 : -1));
+  if (event.target.classList.contains("photo-slide")) {
+    photoSlides[activePhoto].focus();
+  }
+});
+reducedMotionPreference.addEventListener("change", (event) => {
+  if (event.matches) photoPausedByUser = true;
+  updatePhotoTimer();
+});
+
+renderPhotoCarousel();
 
 function formatDate(date, longMonth = false) {
   return new Intl.DateTimeFormat("pt-BR", {
